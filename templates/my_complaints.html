@@ -1,0 +1,227 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Complaints | EcoClean WMS{% endblock %}
+
+{% block page_heading %}My Complaints{% endblock %}
+
+{% block content %}
+
+<style>
+    .history-banner {
+        background: linear-gradient(120deg, #28583D, #397653);
+        color: white;
+        padding: 27px;
+        border-radius: 17px;
+        margin-bottom: 25px;
+    }
+
+    .history-banner h2 {
+        font-family: Georgia, serif;
+        font-size: 26px;
+        margin-bottom: 8px;
+    }
+
+    .history-banner p {
+        color: #e2eee3;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .history-card {
+        background: white;
+        padding: 25px;
+        border: 1px solid #e4eadf;
+        border-radius: 16px;
+        margin-bottom: 18px;
+        box-shadow: 0 5px 18px rgba(40, 88, 61, 0.06);
+    }
+
+    .history-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 15px;
+    }
+
+    .history-header h3 {
+        color: #28583D;
+        font-family: Georgia, serif;
+        font-size: 19px;
+    }
+
+    .history-details p {
+        color: #68776c;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .history-status {
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .pending {
+        background: #fff2d9;
+        color: #94651b;
+    }
+
+    .progress {
+        background: #e5effa;
+        color: #315f91;
+    }
+
+    .resolved {
+        background: #e1f3e4;
+        color: #28733d;
+    }
+
+    .history-message {
+        margin-top: 13px;
+        padding: 12px;
+        border-radius: 9px;
+        background: #f1f6ef;
+        color: #397653;
+        font-size: 13px;
+    }
+
+    .empty-history {
+        background: white;
+        padding: 45px 20px;
+        border: 1px solid #e4eadf;
+        border-radius: 16px;
+        text-align: center;
+        color: #879489;
+    }
+
+    .empty-history h3 {
+        color: #28583D;
+        font-family: Georgia, serif;
+        margin-bottom: 10px;
+    }
+
+    .back-button {
+        background: #28583D;
+        color: white;
+        border: none;
+        padding: 11px 18px;
+        border-radius: 9px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+
+    .back-button:hover {
+        background: #397653;
+    }
+</style>
+
+
+<div class="history-banner">
+    <h2>My Complaint History 📋</h2>
+
+    <p>
+        View all the waste-related complaints you have submitted
+        and monitor their latest progress.
+    </p>
+</div>
+
+
+{% if complaints %}
+
+    {% for complaint in complaints %}
+
+    <div class="history-card">
+
+        <div class="history-header">
+
+        <h3>Complaint #{{ loop.index }}</h3>
+
+            <span class="history-status
+                {% if complaint.status == 'Resolved' %}
+                    resolved
+                {% elif complaint.status == 'In Progress' %}
+                    progress
+                {% else %}
+                    pending
+                {% endif %}">
+
+                {{ complaint.status }}
+
+            </span>
+
+        </div>
+
+        <div class="history-details">
+
+            <p>
+                <strong>Waste Category:</strong>
+                {{ complaint.category }}
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                {{ complaint.location }}
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+                {{ complaint.description }}
+            </p>
+
+            <p>
+                <strong>Submitted On:</strong>
+                {{ complaint.created_at_ist }}
+            </p>
+
+        </div>
+
+        <div class="history-message">
+
+            {% if complaint.status == 'Resolved' %}
+
+                ✓ Your complaint has been successfully resolved!
+
+            {% elif complaint.status == 'In Progress' %}
+
+                Your complaint is currently being addressed.
+
+            {% else %}
+
+                Your complaint has been received and is awaiting attention.
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <div class="empty-history">
+
+        <h3>No Complaints Yet 🌿</h3>
+
+        <p>
+            You haven't submitted any complaints.
+            Your complaint history will appear here.
+        </p>
+
+    </div>
+
+{% endif %}
+
+
+<form method="GET" action="{{ url_for('user_dashboard') }}">
+    <button type="submit" class="back-button">
+        ← Back to Dashboard
+    </button>
+</form>
+
+{% endblock %}

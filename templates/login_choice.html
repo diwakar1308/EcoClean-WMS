@@ -1,0 +1,265 @@
+
+{% extends "base.html" %}
+
+{% block title %}Welcome | EcoClean WMS{% endblock %}
+
+{% block content %}
+
+<style>
+
+.login-welcome {
+    max-width: 1050px;
+    margin: 15px auto;
+}
+
+.welcome-banner {
+    background: linear-gradient(120deg, #28583D, #397653);
+    padding: 45px;
+    border-radius: 22px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 35px;
+}
+
+.welcome-banner h2 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.welcome-banner p {
+    color: #E1EDE1;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 550px;
+}
+
+.welcome-decoration {
+    position: absolute;
+    right: 45px;
+    top: 15px;
+    font-size: 110px;
+    opacity: 0.15;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.section-heading h2 {
+    color: #28583D;
+    font-family: Georgia, serif;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: #859187;
+    font-size: 13px;
+}
+
+.login-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.login-card {
+    background: white;
+    padding: 32px;
+    border: 1px solid #E4EAE1;
+    border-radius: 19px;
+    box-shadow: 0 8px 25px rgba(40,88,61,0.05);
+    transition: 0.3s;
+}
+
+.login-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 13px 30px rgba(40,88,61,0.12);
+}
+
+.login-icon {
+    width: 65px;
+    height: 65px;
+    background: #EAF2E9;
+    color: #28583D;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 17px;
+    font-size: 30px;
+    margin-bottom: 23px;
+}
+
+.admin-icon {
+    background: #EDF0E9;
+}
+
+.login-card h3 {
+    color: #28583D;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.login-card p {
+    color: #839087;
+    font-size: 13px;
+    line-height: 1.8;
+    min-height: 70px;
+    margin-bottom: 20px;
+}
+
+.login-button {
+    display: block;
+    text-align: center;
+    background: #397653;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    width: 100%;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-button:hover {
+    background: #28583D;
+}
+
+.admin-button {
+    background: #26343B;
+}
+
+.admin-button:hover {
+    background: #17242A;
+}
+
+.welcome-note {
+    text-align: center;
+    margin-top: 30px;
+    color: #89958C;
+    font-size: 12px;
+}
+
+@media(max-width: 650px) {
+    .login-options {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-banner {
+        padding: 30px 22px;
+    }
+
+    .welcome-banner h2 {
+        font-size: 27px;
+    }
+
+    .welcome-decoration {
+        right: 15px;
+        font-size: 75px;
+    }
+}
+
+</style>
+
+
+<div class="login-welcome">
+
+    <section class="welcome-banner">
+
+        <div class="welcome-decoration">🌿</div>
+
+        <h2>Welcome to EcoClean WMS</h2>
+
+        <p>
+            A smarter approach to waste collection,
+            community reporting and sustainable waste management.
+            Together, let's build cleaner and greener communities.
+        </p>
+
+    </section>
+
+
+    <div class="section-heading">
+
+        <h2>Choose Your Login</h2>
+
+        <p>
+            Select the appropriate portal to continue.
+        </p>
+
+    </div>
+
+
+    <div class="login-options">
+
+
+        <!-- USER LOGIN CARD -->
+
+        <div class="login-card">
+
+            <div class="login-icon">
+                👥
+            </div>
+
+            <h3>Community User</h3>
+
+            <p>
+                Report waste collection issues, track your
+                complaints and check upcoming collection schedules.
+            </p>
+
+            <form action="{{ url_for('user_login_page') }}" method="GET">
+
+                <button type="submit" class="login-button">
+                    Continue as User →
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- ADMIN LOGIN CARD -->
+
+        <div class="login-card">
+
+            <div class="login-icon admin-icon">
+                🛡️
+            </div>
+
+            <h3>Administrator</h3>
+
+            <p>
+                Manage community complaints, monitor collection
+                activities and generate detailed management reports.
+            </p>
+
+            <form action="{{ url_for('admin_login_page') }}" method="GET">
+
+                <button type="submit" class="login-button admin-button">
+                    Continue as Admin →
+                </button>
+
+            </form>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="welcome-note">
+
+        🌱 Making every collection count towards a cleaner tomorrow.
+
+    </div>
+
+</div>
+
+{% endblock %}

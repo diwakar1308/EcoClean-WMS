@@ -1,0 +1,604 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}EcoClean WMS{% endblock %}</title>
+
+    <style>
+
+        /* GENERAL STYLING */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #F7F8F3;
+            color: #26343B;
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 265px;
+            background: #28583D;
+            color: white;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 5px 8px 25px;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 15px;
+            background: #A5BCA5;
+            color: #28583D;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .brand h2 {
+            font-size: 23px;
+            letter-spacing: 0.5px;
+        }
+
+        .brand span {
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: #D0DFD0;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.17);
+            margin-bottom: 30px;
+        }
+
+        .menu-heading {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #B7CEB9;
+            padding: 0 12px;
+            margin-bottom: 17px;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .sidebar-nav form {
+            width: 100%;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 14px 15px;
+            border-radius: 12px;
+            color: #E7F0E7;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+            border: none;
+            background: transparent;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.14);
+            transform: translateX(4px);
+        }
+
+        .nav-icon {
+            font-size: 18px;
+        }
+
+
+        /* SIDEBAR BOTTOM */
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 30px;
+        }
+
+        .profile-card {
+            background: rgba(255,255,255,0.12);
+            padding: 14px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .profile-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #DCE8D9;
+            color: #28583D;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .profile-details strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .profile-details span {
+            font-size: 11px;
+            color: #D1E1D1;
+        }
+
+        .logout-button {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .logout-button:hover {
+            background: rgba(255,255,255,0.14);
+        }
+
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            min-height: 110px;
+            background: #FFFFFF;
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #E8ECE4;
+        }
+
+        .topbar h1 {
+            font-family: Georgia, serif;
+            font-size: 27px;
+            color: #28583D;
+            margin-bottom: 7px;
+        }
+
+        .topbar p {
+            font-size: 13px;
+            color: #849187;
+        }
+
+        .eco-status {
+            padding: 10px 16px;
+            border-radius: 30px;
+            background: #EDF5EC;
+            color: #397653;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .eco-status span {
+            margin-right: 6px;
+        }
+
+
+        /* CONTENT AREA */
+
+        .content-area {
+            flex: 1;
+            padding: 35px 40px;
+        }
+
+        .page-intro {
+            margin-bottom: 28px;
+        }
+
+        .page-intro h2 {
+            font-family: Georgia, serif;
+            font-size: 25px;
+            color: #28583D;
+            margin-bottom: 8px;
+        }
+
+        .page-intro p {
+            font-size: 14px;
+            color: #7D8B80;
+            line-height: 1.6;
+        }
+
+
+        /* COMMON CARDS */
+
+        .card {
+            background: #FFFFFF;
+            padding: 25px;
+            border-radius: 17px;
+            border: 1px solid #E8EDE5;
+            box-shadow: 0 5px 20px rgba(40,88,61,0.04);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 9px 25px rgba(40,88,61,0.09);
+        }
+
+        .card h3 {
+            color: #28583D;
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-block;
+            padding: 12px 21px;
+            background: #397653;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #28583D;
+            transform: translateY(-2px);
+        }
+
+        .btn-light {
+            background: #EAF2E9;
+            color: #28583D;
+        }
+
+        .btn-light:hover {
+            background: #D9E8D8;
+        }
+
+
+        /* ALERT MESSAGES */
+
+        .alert {
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .alert-success {
+            background: #E7F4E8;
+            color: #28583D;
+        }
+
+        .alert-danger {
+            background: #FCEAEA;
+            color: #A33D3D;
+        }
+
+        .alert-warning {
+            background: #FFF4DF;
+            color: #8B641F;
+        }
+
+        .alert-info {
+            background: #E8F1F7;
+            color: #315E7A;
+        }
+
+
+        /* FOOTER */
+
+        .footer {
+            padding: 20px 40px;
+            border-top: 1px solid #E8ECE4;
+            background: #FFFFFF;
+            text-align: center;
+            color: #89958C;
+            font-size: 11px;
+        }
+
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 850px) {
+
+            .sidebar {
+                width: 215px;
+                padding: 25px 13px;
+            }
+
+            .topbar {
+                padding: 22px;
+            }
+
+            .content-area {
+                padding: 25px 20px;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .app-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .sidebar-nav {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .sidebar-bottom {
+                margin-top: 20px;
+            }
+
+            .topbar {
+                padding: 20px;
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .topbar h1 {
+                font-size: 23px;
+            }
+
+            .content-area {
+                padding: 20px 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-icon">🌿</div>
+
+                <div>
+                    <h2>EcoClean</h2>
+                    <span>WASTE MANAGEMENT</span>
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-divider"></div>
+
+            <p class="menu-heading">MAIN MENU</p>
+
+
+            <!-- NAVIGATION MENU -->
+
+            <nav class="sidebar-nav">
+
+                {% if session.get('role') == 'user' %}
+
+                    <form action="{{ url_for('user_dashboard') }}" method="GET">
+                        <button class="nav-item" type="submit">
+                            <span class="nav-icon">⌂</span>
+                            Dashboard
+                        </button>
+                    </form>
+
+                    <form action="{{ url_for('module1') }}" method="GET">
+                        <button class="nav-item" type="submit">
+                            <span class="nav-icon">♧</span>
+                            Report Complaint
+                        </button>
+                    </form>
+
+                    <form action="{{ url_for('my_complaints') }}" method="GET">
+                        <button class="nav-item" type="submit">
+                            <span class="nav-icon">▤</span>
+                            My Complaints
+                        </button>
+                    </form>
+
+                    <form action="{{ url_for('schedules') }}" method="GET">
+                        <button class="nav-item" type="submit">
+                            <span class="nav-icon">▦</span>
+                            Collection Schedules
+                        </button>
+                    </form>
+
+                {% elif session.get('role') == 'admin' %}
+
+                    <form action="{{ url_for('admin_dashboard') }}" method="GET">
+                        <button class="nav-item" type="submit">
+                            <span class="nav-icon">▤</span>
+                            Admin Dashboard
+                        </button>
+                    </form>
+
+                    <form action="{{ url_for('schedules') }}" method="GET">
+                        <button class="nav-item" type="submit">
+                            <span class="nav-icon">▦</span>
+                            Manage Schedules
+                        </button>
+                    </form>
+
+                {% endif %}
+
+            </nav>
+
+
+            <!-- SIDEBAR BOTTOM -->
+
+            <div class="sidebar-bottom">
+
+                {% if session.get('username') %}
+
+                    <div class="profile-card">
+
+                        <div class="profile-avatar">
+                            {{ session.get('username')[0]|upper }}
+                        </div>
+
+                        <div class="profile-details">
+                            <strong>{{ session.get('username') }}</strong>
+                            <span>{{ session.get('role')|title }}</span>
+                        </div>
+
+                    </div>
+
+                    <form action="{{ url_for('logout') }}" method="POST">
+                        <button class="logout-button" type="submit">
+                            ⇥ &nbsp; Logout
+                        </button>
+                    </form>
+
+                {% endif %}
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN SECTION -->
+
+        <main class="main-content">
+
+
+            <!-- TOP HEADER -->
+
+            <header class="topbar">
+
+                <div>
+
+                    <h1>
+                        {% block page_heading %}
+                            Welcome to EcoClean
+                        {% endblock %}
+                    </h1>
+
+                    <p>
+                        Making communities cleaner, greener and healthier.
+                    </p>
+
+                </div>
+
+
+                <div class="eco-status">
+                    <span>●</span>
+                    Sustainable Living
+                </div>
+
+            </header>
+
+
+            <!-- PAGE CONTENT -->
+
+            <section class="content-area">
+
+
+                <!-- FLASH MESSAGES -->
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+
+                    {% if messages %}
+
+                        {% for category, message in messages %}
+
+                            <div class="alert alert-{{ category }}">
+                                {{ message }}
+                            </div>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                {% endwith %}
+
+
+                {% block content %}
+
+                {% endblock %}
+
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="footer">
+
+                <p>
+                    © 2026 EcoClean WMS
+                    &nbsp; | &nbsp;
+                    A Small Step Towards a Greener Tomorrow 🌱
+                </p>
+
+            </footer>
+
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

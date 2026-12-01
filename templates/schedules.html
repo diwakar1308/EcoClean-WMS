@@ -1,0 +1,404 @@
+
+{% extends "base.html" %}
+
+{% block title %}Collection Schedules | EcoClean WMS{% endblock %}
+{% block page_heading %}Collection Schedule Management{% endblock %}
+
+{% block content %}
+
+<style>
+    .schedule-banner {
+        background: linear-gradient(120deg, #28583D, #397653);
+        color: white;
+        padding: 27px;
+        border-radius: 17px;
+        margin-bottom: 25px;
+    }
+
+    .schedule-banner h2 {
+        font-family: Georgia, serif;
+        font-size: 26px;
+        margin-bottom: 8px;
+    }
+
+    .schedule-banner p {
+        color: #e2eee3;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .schedule-card, .complaint-update-card {
+        background: white;
+        padding: 26px;
+        border: 1px solid #e4eadf;
+        border-radius: 17px;
+        box-shadow: 0 5px 18px rgba(40, 88, 61, 0.06);
+        margin-bottom: 25px;
+    }
+
+    .section-title {
+        color: #28583D;
+        font-family: Georgia, serif;
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .schedule-form {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 18px;
+    }
+
+    .form-group label {
+        display: block;
+        color: #344b3b;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .form-group input, .form-group select {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #dce5da;
+        border-radius: 10px;
+        background: #fbfcf9;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    .schedule-submit {
+        background: #28583D;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 13px 22px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 22px;
+    }
+
+    .schedule-submit:hover {
+        background: #397653;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    .schedule-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 750px;
+    }
+
+    .schedule-table th {
+        background: #edf4eb;
+        color: #28583D;
+        padding: 14px;
+        text-align: left;
+        font-size: 13px;
+    }
+
+    .schedule-table td {
+        padding: 14px;
+        border-bottom: 1px solid #edf0e9;
+        color: #536258;
+        font-size: 13px;
+    }
+
+    .schedule-status {
+        display: inline-block;
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        background: #e4f3e5;
+        color: #397653;
+    }
+
+    .complaint-update {
+        padding: 18px;
+        border: 1px solid #edf0e9;
+        border-radius: 13px;
+        margin-bottom: 14px;
+        background: #fbfcf9;
+    }
+
+    .complaint-update-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 10px;
+    }
+
+    .complaint-update h3 {
+        color: #28583D;
+        font-size: 15px;
+    }
+
+    .complaint-update p {
+        color: #718075;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .complaint-badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .status-pending {
+        background: #fff2d9;
+        color: #94651b;
+    }
+
+    .status-progress {
+        background: #e5effa;
+        color: #315f91;
+    }
+
+    .status-resolved {
+        background: #e1f3e4;
+        color: #28733d;
+    }
+
+    .resolved-message {
+        color: #28733d !important;
+        font-weight: 600;
+        margin-top: 8px;
+    }
+
+    .empty-message {
+        text-align: center;
+        padding: 25px;
+        color: #879489;
+    }
+
+    .status-select {
+        padding: 9px;
+        border: 1px solid #dce5da;
+        border-radius: 8px;
+        background: #fbfcf9;
+        color: #344b3b;
+        font-size: 12px;
+        width: 130px;
+    }
+
+    .update-button {
+        background: #28583D;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 9px 13px;
+        margin-top: 7px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .update-button:hover {
+        background: #397653;
+    }
+
+    .schedule-action-form {
+        min-width: 130px;
+    }
+</style>
+
+
+<!-- PAGE BANNER -->
+
+<div class="schedule-banner">
+    <h2>Waste Collection Schedules 🚛</h2>
+    <p>
+        Stay informed about upcoming waste collection activities
+        and help your neighbourhood follow a cleaner routine.
+    </p>
+</div>
+
+
+<!-- ADMIN: ADD NEW SCHEDULE -->
+
+{% if session.get('role') == 'admin' %}
+
+<div class="schedule-card">
+
+    <h2 class="section-title">Add New Collection Schedule</h2>
+
+    <form method="POST" action="{{ url_for('schedules') }}">
+
+        <div class="schedule-form">
+
+            <div class="form-group">
+                <label for="area">Collection Area</label>
+                <input type="text"
+                       id="area"
+                       name="area"
+                       placeholder="Enter area name"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="waste_type">Waste Type</label>
+
+                <select name="waste_type" id="waste_type" required>
+                    <option value="">Select waste type</option>
+
+                    {% for waste in waste_types %}
+                        <option value="{{ waste }}">{{ waste }}</option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="collection_date">Collection Date</label>
+
+                <input type="date"
+                       id="collection_date"
+                       name="collection_date"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="collection_time">Collection Time</label>
+
+                <input type="time"
+                       id="collection_time"
+                       name="collection_time"
+                       required>
+            </div>
+
+        </div>
+
+        <button type="submit" class="schedule-submit">
+            Add Schedule +
+        </button>
+
+    </form>
+
+</div>
+
+{% endif %}
+
+<!-- AVAILABLE COLLECTION SCHEDULES -->
+
+<div class="schedule-card">
+
+    <h2 class="section-title">Available Collection Schedules</h2>
+
+    <div class="table-wrapper">
+
+        <table class="schedule-table">
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Area</th>
+                    <th>Waste Type</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for schedule in schedules %}
+
+                <tr>
+
+                    <td>#{{ schedule.id }}</td>
+
+                    <td>{{ schedule.area }}</td>
+
+                    <td>{{ schedule.waste_type }}</td>
+
+                    <td>{{ schedule.collection_date }}</td>
+
+                    <td>{{ schedule.collection_time }}</td>
+
+                    <td>
+                        <span class="schedule-status">
+                            {{ schedule.status }}
+                        </span>
+                    </td>
+
+                    <!-- ADMIN STATUS UPDATE -->
+
+                    <td>
+
+                        {% if session.get('role') == 'admin' %}
+
+                        <form method="POST"
+                              class="schedule-action-form"
+                              action="{{ url_for('update_schedule', schedule_id=schedule.id) }}">
+
+                            <select name="status"
+                                    class="status-select"
+                                    required>
+
+                                <option value="Scheduled"
+                                    {% if schedule.status == 'Scheduled' %}selected{% endif %}>
+                                    Scheduled
+                                </option>
+
+                                <option value="In Progress"
+                                    {% if schedule.status == 'In Progress' %}selected{% endif %}>
+                                    In Progress
+                                </option>
+
+                                <option value="Completed"
+                                    {% if schedule.status == 'Completed' %}selected{% endif %}>
+                                    Completed
+                                </option>
+
+                                <option value="Cancelled"
+                                    {% if schedule.status == 'Cancelled' %}selected{% endif %}>
+                                    Cancelled
+                                </option>
+
+                            </select>
+
+                            <button type="submit" class="update-button">
+                                Update
+                            </button>
+
+                        </form>
+
+                        {% else %}
+
+                            <span>—</span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="7" class="empty-message">
+                        No collection schedules are available yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

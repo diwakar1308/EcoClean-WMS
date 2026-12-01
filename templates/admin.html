@@ -1,0 +1,378 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | EcoClean WMS{% endblock %}
+
+{% block page_heading %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<style>
+    .admin-banner {
+        background: linear-gradient(120deg, #28583D, #397653);
+        color: white;
+        padding: 28px;
+        border-radius: 18px;
+        margin-bottom: 25px;
+    }
+
+    .admin-banner h2 {
+        font-family: Georgia, serif;
+        font-size: 27px;
+        margin-bottom: 8px;
+    }
+
+    .admin-banner p {
+        color: #e2eee3;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 17px;
+        margin-bottom: 28px;
+    }
+
+    .stat-card {
+        background: white;
+        padding: 22px;
+        border-radius: 15px;
+        border: 1px solid #e4eadf;
+        box-shadow: 0 5px 16px rgba(40, 88, 61, 0.05);
+    }
+
+    .stat-card p {
+        color: #78877b;
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+
+    .stat-card h2 {
+        color: #28583D;
+        font-family: Georgia, serif;
+        font-size: 30px;
+        margin: 0;
+    }
+
+    .dashboard-section {
+        background: white;
+        padding: 25px;
+        border-radius: 17px;
+        border: 1px solid #e4eadf;
+        box-shadow: 0 5px 18px rgba(40, 88, 61, 0.05);
+        margin-bottom: 25px;
+    }
+
+    .section-title {
+        color: #28583D;
+        font-family: Georgia, serif;
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 750px;
+    }
+
+    .admin-table th {
+        background: #edf4eb;
+        color: #28583D;
+        text-align: left;
+        padding: 13px;
+        font-size: 13px;
+    }
+
+    .admin-table td {
+        padding: 13px;
+        border-bottom: 1px solid #edf0e9;
+        color: #536258;
+        font-size: 13px;
+    }
+
+    .status-select {
+        padding: 8px;
+        border: 1px solid #dce5da;
+        border-radius: 8px;
+        background: #fbfcf9;
+        color: #344b3b;
+    }
+
+    .update-button {
+        background: #28583D;
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 5px;
+    }
+
+    .update-button:hover {
+        background: #397653;
+    }
+
+    .report-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .report-item {
+        background: #f5f8f2;
+        padding: 18px;
+        border-radius: 12px;
+    }
+
+    .report-item h4 {
+        color: #28583D;
+        margin-bottom: 8px;
+        font-size: 15px;
+    }
+
+    .report-item p {
+        color: #78877b;
+        font-size: 13px;
+        margin: 0;
+    }
+
+    .export-button {
+        display: inline-block;
+        background: #397653;
+        color: white;
+        padding: 12px 18px;
+        border: none;
+        border-radius: 9px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .export-button:hover {
+        background: #28583D;
+    }
+
+    .empty-message {
+        text-align: center;
+        padding: 22px;
+        color: #879489;
+    }
+</style>
+
+
+<div class="admin-banner">
+    <h2>Welcome, Administrator! 🌿</h2>
+    <p>
+        Monitor complaints, manage collection activities
+        and review waste management performance.
+    </p>
+</div>
+
+
+<!-- Complaint Statistics -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <p>Total Complaints</p>
+        <h2>{{ statistics.total }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Pending Complaints</p>
+        <h2>{{ statistics.pending }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>In Progress</p>
+        <h2>{{ statistics.in_progress }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Resolved Complaints</p>
+        <h2>{{ statistics.resolved }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Resolution Rate</p>
+        <h2>{{ statistics.resolution_rate }}%</h2>
+    </div>
+
+</div>
+
+
+<!-- All Complaints -->
+
+<div class="dashboard-section">
+
+    <h2 class="section-title">Complaint Management</h2>
+
+    <div class="table-wrapper">
+
+        <table class="admin-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Category</th>
+                    <th>Location</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Update</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for complaint in complaints %}
+
+                <tr>
+
+                    <td>#{{ complaint.id }}</td>
+                    <td>{{ complaint.username }}</td>
+                    <td>{{ complaint.category }}</td>
+                    <td>{{ complaint.location }}</td>
+                    <td>{{ complaint.description }}</td>
+
+                    <td>{{ complaint.status }}</td>
+
+                    <td>
+                        <form method="POST"
+                              action="{{ url_for('update_complaint', complaint_id=complaint.id) }}">
+
+                            <select name="status" class="status-select">
+
+                                <option value="Pending"
+                                    {% if complaint.status == "Pending" %}selected{% endif %}>
+                                    Pending
+                                </option>
+
+                                <option value="In Progress"
+                                    {% if complaint.status == "In Progress" %}selected{% endif %}>
+                                    In Progress
+                                </option>
+
+                                <option value="Resolved"
+                                    {% if complaint.status == "Resolved" %}selected{% endif %}>
+                                    Resolved
+                                </option>
+
+                            </select>
+
+                            <button type="submit" class="update-button">
+                                Update
+                            </button>
+
+                        </form>
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="7" class="empty-message">
+                        No complaints have been submitted yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- Area-wise Reports -->
+
+<div class="dashboard-section">
+
+    <h2 class="section-title">Area-wise Unresolved Complaints</h2>
+
+    <div class="report-grid">
+
+        {% for report in area_reports %}
+
+        <div class="report-item">
+            <h4>{{ report.location }}</h4>
+            <p>
+                {{ report.complaint_count }}
+                unresolved complaint(s)
+            </p>
+        </div>
+
+        {% else %}
+
+        <div class="report-item">
+            <p>No unresolved complaints currently.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+<!-- Waste Category Statistics -->
+
+<div class="dashboard-section">
+
+    <h2 class="section-title">Waste Category Statistics</h2>
+
+    <div class="report-grid">
+
+        {% for category in category_reports %}
+
+        <div class="report-item">
+            <h4>{{ category.category }}</h4>
+            <p>
+                {{ category.complaint_count }}
+                complaint(s)
+            </p>
+        </div>
+
+        {% else %}
+
+        <div class="report-item">
+            <p>No category data available.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+<!-- CSV Export -->
+
+<div class="dashboard-section">
+
+    <h2 class="section-title">Download Reports</h2>
+
+    <p style="color: #78877b; font-size: 14px; margin-bottom: 18px;">
+        Export all complaint records into a CSV file
+        for further analysis.
+    </p>
+
+    <form method="GET" action="{{ url_for('export_report') }}">
+        <button type="submit" class="export-button">
+            Download CSV Report ↓
+        </button>
+    </form>
+
+</div>
+
+{% endblock %}

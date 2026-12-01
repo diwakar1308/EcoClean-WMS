@@ -1,0 +1,170 @@
+
+{% extends "base.html" %}
+
+{% block title %}User Dashboard | EcoClean WMS{% endblock %}
+
+{% block page_heading %}User Dashboard{% endblock %}
+
+{% block content %}
+
+<style>
+    .welcome-banner {
+        background: linear-gradient(120deg, #28583D, #397653);
+        color: white;
+        padding: 30px;
+        border-radius: 18px;
+        margin-bottom: 28px;
+        box-shadow: 0 8px 22px rgba(40, 88, 61, 0.13);
+    }
+
+    .welcome-banner h2 {
+        font-family: Georgia, serif;
+        font-size: 27px;
+        margin: 0 0 10px;
+    }
+
+    .welcome-banner p {
+        color: #e2eee3;
+        margin: 0;
+        line-height: 1.7;
+    }
+
+    .dashboard-heading {
+        color: #28583D;
+        font-family: Georgia, serif;
+        font-size: 23px;
+        margin: 28px 0 18px;
+    }
+
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .dashboard-card {
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 16px;
+        border: 1px solid #e4eadf;
+        box-shadow: 0 5px 18px rgba(40, 88, 61, 0.06);
+        transition: 0.3s;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(40, 88, 61, 0.11);
+    }
+
+    .card-icon {
+        font-size: 30px;
+        margin-bottom: 14px;
+    }
+
+    .dashboard-card h3 {
+        color: #28583D;
+        font-size: 18px;
+        margin-bottom: 9px;
+    }
+
+    .dashboard-card p {
+        color: #78877b;
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .dashboard-button {
+        display: inline-block;
+        background: #28583D;
+        color: white;
+        padding: 10px 16px;
+        border-radius: 9px;
+        border: none;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .dashboard-button:hover {
+        background: #397653;
+    }
+
+    .dashboard-note {
+        background: #edf4eb;
+        border-left: 4px solid #397653;
+        padding: 17px 20px;
+        border-radius: 9px;
+        color: #425c48;
+        margin-top: 25px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+</style>
+
+<div class="welcome-banner">
+    <h2>Welcome, {{ session.get('username', 'User') }}! 🌿</h2>
+    <p>
+        Together, let's make our communities cleaner and greener.
+        Manage your complaints and stay updated with waste collection activities.
+    </p>
+</div>
+
+<h2 class="dashboard-heading">Your Services</h2>
+
+<div class="dashboard-grid">
+
+    <div class="dashboard-card">
+        <div class="card-icon">📝</div>
+        <h3>Register a Complaint</h3>
+        <p>
+            Report waste-related problems in your area
+            and help us take action.
+        </p>
+
+        <form method="GET" action="{{ url_for('module1') }}">
+            <button type="submit" class="dashboard-button">
+                Register Complaint →
+            </button>
+        </form>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="card-icon">🚛</div>
+        <h3>Collection Schedules</h3>
+        <p>
+            Check the upcoming waste collection
+            dates and timings for your area.
+        </p>
+
+        <form method="GET" action="{{ url_for('schedules') }}">
+            <button type="submit" class="dashboard-button">
+                View Schedules →
+            </button>
+        </form>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="card-icon">📊</div>
+        <h3>My Complaints</h3>
+        <p>
+            Keep track of the complaints you have
+            submitted and their current status.
+        </p>
+
+        <form method="GET" action="{{ url_for('my_complaints') }}">
+            <button type="submit" class="dashboard-button">
+                Track Complaints →
+            </button>
+        </form>
+    </div>
+
+</div>
+
+<div class="dashboard-note">
+    <strong>♻️ Small Actions, Big Impact</strong><br>
+    Your participation helps reduce waste, improve recycling
+    and build a more sustainable environment.
+</div>
+
+{% endblock %}
