@@ -1,4 +1,6 @@
 
+import os
+
 from database import get_connection
 from werkzeug.security import generate_password_hash, check_password_hash
 
@@ -24,8 +26,8 @@ DEFAULT_USERS = [
 
 # Administrator account
 DEFAULT_ADMIN = {
-    "username": "admin",
-    "password": "admin123",
+    "username": os.environ.get("ADMIN_USERNAME", "admin"),
+    "password": os.environ.get("ADMIN_PASSWORD", "admin123"),
     "role": "admin"
 }
 

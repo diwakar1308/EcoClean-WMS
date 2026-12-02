@@ -3,13 +3,13 @@ import sqlite3
 import os
 
 # Database location
-DATABASE = os.path.join("data", "ecoclean.db")
+DATABASE = os.environ.get("DATABASE_PATH", os.path.join("data", "ecoclean.db"))
 
 
 def get_connection():
     """Create a connection to the SQLite database."""
     try:
-        os.makedirs("data", exist_ok=True)
+        os.makedirs(os.path.dirname(DATABASE) or ".", exist_ok=True)
 
         connection = sqlite3.connect(DATABASE)
         connection.row_factory = sqlite3.Row
