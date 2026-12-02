@@ -17,6 +17,7 @@ from admin import (
     export_complaints_csv
 )
 from datetime import datetime, timedelta
+import os
 from module1 import update_complaint_status
 from flask import Response
 from flask import Flask, render_template, request, redirect, url_for, session, flash
@@ -26,7 +27,10 @@ from auth import create_default_accounts, user_login, admin_login
 app = Flask(__name__)
 
 # Application configuration
-app.secret_key = "ecoclean-development-secret-key"
+app.secret_key = os.environ.get(
+    "SECRET_KEY",
+    "ecoclean-development-secret-key-change-before-deploying"
+)
 
 
 # Initialize database and default accounts
