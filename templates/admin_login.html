@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Login | EcoClean WMS{% endblock %}
+
+{% block page_heading %}Administrator Login{% endblock %}
+
+{% block content %}
+
+<style>
+    .login-wrapper {
+        min-height: 75vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 15px;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 460px;
+        background: #ffffff;
+        border-radius: 22px;
+        padding: 38px;
+        border: 1px solid #e4eadf;
+        box-shadow: 0 12px 35px rgba(40, 88, 61, 0.10);
+    }
+
+    .login-icon {
+        width: 72px;
+        height: 72px;
+        margin: 0 auto 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #eaf2e9;
+        border-radius: 22px;
+        font-size: 34px;
+    }
+
+    .login-card h2 {
+        color: #28583D;
+        text-align: center;
+        font-family: Georgia, serif;
+        font-size: 29px;
+        margin-bottom: 9px;
+    }
+
+    .login-subtitle {
+        text-align: center;
+        color: #78877b;
+        font-size: 14px;
+        margin-bottom: 28px;
+        line-height: 1.6;
+    }
+
+    .login-card label {
+        display: block;
+        color: #344b3b;
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .login-card input {
+        width: 100%;
+        padding: 13px 15px;
+        border: 1px solid #dce5da;
+        border-radius: 10px;
+        background: #fbfcf9;
+        font-size: 15px;
+        margin-bottom: 20px;
+        outline: none;
+        box-sizing: border-box;
+    }
+
+    .login-card input:focus {
+        border-color: #397653;
+        box-shadow: 0 0 0 3px rgba(57, 118, 83, 0.10);
+    }
+
+    .login-button {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 10px;
+        background: #28583D;
+        color: white;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .login-button:hover {
+        background: #397653;
+        transform: translateY(-2px);
+    }
+
+    .login-note {
+        margin-top: 22px;
+        text-align: center;
+        color: #849187;
+        font-size: 12px;
+    }
+</style>
+
+<div class="login-wrapper">
+    <div class="login-card">
+
+        <div class="login-icon">🛡️</div>
+
+        <h2>Administrator Portal</h2>
+
+        <p class="login-subtitle">
+            Sign in with your administrator credentials to manage
+            complaints, schedules, and area-wise waste reports.
+        </p>
+
+        <form method="POST" action="{{ url_for('admin_login_page') }}">
+
+            <label for="username">Admin Username</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter admin username"
+                required
+            >
+
+            <label for="password">Admin Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter admin password"
+                required
+            >
+
+            <button type="submit" class="login-button">
+                Admin Sign In →
+            </button>
+
+        </form>
+
+        <p class="login-note">
+            EcoClean WMS · Authorized Personnel Only
+        </p>
+
+    </div>
+</div>
+
+{% endblock %}
